@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -107,11 +106,29 @@ line-height:1.2;margin:20px 0;
 }
 .hero h1 span{color:#b77b4b;font-style:italic}
 .hero p{color:#846d5b;line-height:1.9;margin-bottom:25px}
-.hero img{
+.hero-media{
+position:relative;
+width:100%;
+animation:float 5s infinite ease-in-out;
+}
+.hero-video{
 width:100%;height:470px;object-fit:cover;
 border-radius:48% 48% 15px 15px;
-box-shadow:20px 20px 0 #e8d7c2;
-animation:float 5s infinite ease-in-out;
+box-shadow:20px 20px 0 #e8d7c2, 0 18px 35px rgba(57, 39, 30, 0.14);
+display:block;
+background:#eadccb;
+}
+.hero-badge{
+position:absolute;
+bottom:18px;
+left:20px;
+background:rgba(255, 250, 243, 0.92);
+color:#39271e;
+padding:8px 16px;
+border-radius:999px;
+font-size:13px;
+letter-spacing:0.5px;
+box-shadow:0 8px 20px rgba(57, 39, 30, 0.12);
 }
 .btn{
 display:inline-block;background:#75472e;color:white;
@@ -202,7 +219,7 @@ nav{gap:12px;flex-wrap:wrap}
 nav a{font-size:12px}
 .logo{font-size:22px}
 .hero{grid-template-columns:1fr;text-align:center;padding:60px 7%}
-.hero img{height:330px}
+.hero-video{height:330px}
 section{padding:60px 6%}
 .heading h2{font-size:32px}
 }
@@ -241,7 +258,13 @@ section{padding:60px 6%}
 <p>Թարմ սուրճ, համեղ աղանդերներ և ջերմ մթնոլորտ։ Բարի գալուստ ձեր սիրելի սրճարան։</p>
 <a class="btn" href="#menu">Բացահայտել մենյուն →</a>
 </div>
-<img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900" alt="Հարմարավետ սրճարան">
+<div class="hero-media">
+<video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900">
+<source src="./videos/mocha-banner.mp4" type="video/mp4">
+<source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-coffee-into-a-cup-42921-large.mp4" type="video/mp4">
+</video>
+<div class="hero-badge">☕ Freshly Brewed Daily</div>
+</div>
 </div>
 
 <section id="menu">
@@ -303,91 +326,4 @@ document.getElementById("intro").classList.add("hide");
 });
 
 const products=[
-{name:"Կրուասան շոկոլադով և ազնվամորիով",category:"Dessert",price:1500,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-03%20(2).jpg",desc:"Նուրբ կրուասան՝ շոկոլադով և թարմ ազնվամորիով։"},
-{name:"Կրուասան Նուտելլայով և բանանով",category:"Dessert",price:1600,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-03.jpg",desc:"Համեղ կրուասան՝ Նուտելլայով և բանանով։"},
-{name:"Դասական կրուասան",category:"Dessert",price:900,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-04%20(2).jpg",desc:"Թարմ, խրթխրթան և կարագային կրուասան։"},
-{name:"Կրուասան հատապտուղներով",category:"Dessert",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-04%20(2).jpg",desc:"Համեղ կրուասան՝ հատապտուղներով։"},
-{name:"Նարնջի լիմոնադ",category:"Cold",price:1200,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-05%20(2).jpg",desc:"Թարմացնող նարնջի լիմոնադ։"},
-{name:"Կիտրոնի լիմոնադ",category:"Cold",price:1000,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-05%20(3).jpg",desc:"Տնական, թարմ կիտրոնի լիմոնադ։"},
-{name:"Ազնվամորու լիմոնադ",category:"Cold",price:1300,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-06.jpg",desc:"Քաղցր և թարմացնող ազնվամորու լիմոնադ։"},
-{name:"Թեյ հատապտուղներով",category:"Coffee",price:1200,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-07%20(2).jpg",desc:"Բուրավետ տաք թեյ՝ հատապտուղներով։"},
-{name:"Թեյ կիտրոնով և անանուխով",category:"Coffee",price:1000,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-07.jpg",desc:"Թեյ՝ կիտրոնով և թարմ անանուխով։"},
-{name:"Լատտե",category:"Coffee",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08%20(2).jpg",desc:"Նուրբ էսպրեսսո՝ կաթի փրփուրով։"},
-{name:"Էսպրեսսո",category:"Coffee",price:800,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08%20(3).jpg",desc:"Թունդ և բուրավետ սուրճ։"},
-{name:"Սուրճ գլասե",category:"Cold",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08.jpg",desc:"Համեղ սուրճ՝ պաղպաղակով։"},
-{name:"Ազնվամորու կաթնային կոկտեյլ",category:"Cold",price:1500,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09%20(2).jpg",desc:"Նուրբ և սերուցքային ազնվամորու կոկտեյլ։"},
-{name:"Փոքր հատապտղային չիզքեյք",category:"Dessert",price:1500,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09%20(3).jpg",desc:"Փոքրիկ չիզքեյք՝ հատապտուղներով։"},
-{name:"Մեծ սուրճ գլասե",category:"Cold",price:1700,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09.jpg",desc:"Մեծ չափաբաժնով սերուցքային սուրճ գլասե։"},
-{name:"Նարնջային չիզքեյք",category:"Dessert",price:1800,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-10.jpg",desc:"Համեղ չիզքեյք՝ նարնջի համով։"},
-{name:"Շոկոլադե ընկույզով տորթ",category:"Dessert",price:1700,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-11.jpg",desc:"Հարուստ շոկոլադե տորթ՝ ընկույզով։"},
-{name:"Շոկոլադե հատապտղային բրաունի",category:"Dessert",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-12.jpg",desc:"Շոկոլադե բրաունի՝ հատապտուղներով։"}
-];
-
-let cart=[];
-
-function render(items=products){
-document.getElementById('products').innerHTML=items.map(p=>`
-<div class="product">
-<img src="${p.img}" alt="${p.name}" loading="lazy">
-<div class="info">
-<h3>${p.name}</h3>
-<p>${p.desc}</p>
-<div class="bottom">
-<span class="price">${p.price.toLocaleString("hy-AM")} ֏</span>
-<button class="add" onclick="addToCart('${p.name}')">+ Ավելացնել</button>
-</div>
-</div>
-</div>`).join('');
-}
-
-function filter(cat,btn){
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-render(cat==='All'?products:products.filter(p=>p.category===cat));
-}
-
-function addToCart(name){
-const product=products.find(p=>p.name===name);
-if(!product)return;
-cart.push(product);
-updateCart();
-}
-
-function updateCart(){
-document.getElementById('count').textContent=cart.length;
-document.getElementById('cartItems').innerHTML=cart.map((p,i)=>`
-<div class="cart-item">
-<span>${p.name}<br>${p.price.toLocaleString("hy-AM")} ֏</span>
-<button onclick="removeItem(${i})">✕</button>
-</div>`).join('');
-
-document.getElementById('total').textContent=
-cart.reduce((s,p)=>s+p.price,0).toLocaleString("hy-AM");
-}
-
-function removeItem(i){
-cart.splice(i,1);
-updateCart();
-}
-
-function toggleCart(){
-document.getElementById('cartPanel').classList.toggle('open');
-}
-
-function order(){
-if(!cart.length){
-alert('Ձեր զամբյուղը դատարկ է։');
-return;
-}
-const message=cart.map(p=>p.name).join(', ');
-const total=cart.reduce((s,p)=>s+p.price,0).toLocaleString("hy-AM");
-alert('Շնորհակալություն MOCHA-ն ընտրելու համար։ Ձեր պատվերը՝ '+message+'. Ընդամենը՝ '+total+' ֏');
-cart=[];
-updateCart();
-toggleCart();
-}
-
-render();
-</script>
-</body>
-</html>
+{name:"Կրուասան շոկոլադով և ազնվամորիով",category:"Dessert",price:1500,img:"
