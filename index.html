@@ -268,35 +268,156 @@ nav a:hover:after{width:100%}
 
 </div> <!-- FIRST MAIN VIDEO BANNER -->
 
+
 <section id="home" class="mocha-hero">
 
-<video autoplay muted loop playsinline>
-<source src="https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/videos/814658238_d74372911240982060f57e79a2aab8a3_720w.mp4" type="video/mp4">
-</video>
+  <video autoplay muted loop playsinline preload="auto">
+    <source src="https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/videos/814658238_d74372911240982060f57e79a2aab8a3_720w.mp4" type="video/mp4">
+  </video>
 
-<div class="mocha-dark"></div>
+  <div class="mocha-dark"></div>
 
-<div class="mocha-content">
-<span>EST. WITH LOVE • MOCHA CAFE</span>
+  <div class="mocha-content">
+    <span>EST. WITH LOVE • MOCHA CAFE</span>
 
-<h1>
-Կյանքը սկսվում է<br>
-<i>սուրճից։</i>
-</h1>
+    <h1>
+      Կյանքը սկսվում է<br>
+      <i>սուրճից։</i>
+    </h1>
 
-<p>
-Մի բաժակ սուրճ, հազարավոր զգացողություններ։<br>
-Fresh Coffee • Sweet Moments • Warm Atmosphere
-</p>
+    <p>
+      Մի բաժակ սուրճ, հազարավոր զգացողություններ։<br>
+      Fresh Coffee • Sweet Moments • Warm Atmosphere
+    </p>
 
-<a href="#menu">ԲԱՑԱՀԱՅՏԵԼ ՄԵՆՅՈՒՆ ↗</a>
-</div>
+    <a href="#menu">ԲԱՑԱՀԱՅՏԵԼ ՄԵՆՅՈՒՆ ↗</a>
+  </div>
 
-<div class="mocha-bottom">
-SPECIALTY COFFEE · FRESH DESSERTS
-</div>
+  <div class="mocha-bottom">
+    SPECIALTY COFFEE · FRESH DESSERTS
+  </div>
 
 </section>
+
+<style>
+.mocha-hero {
+  height: 680px;
+  position: relative;
+  overflow: hidden;
+  background: #24160f;
+  color: white;
+}
+
+.mocha-hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(.55);
+}
+
+.mocha-dark {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #24160fee 0%,
+    #24160f99 48%,
+    #24160f22 100%
+  );
+}
+
+.mocha-content {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  max-width: 650px;
+  animation: mochaAppear 1.3s ease;
+}
+
+.mocha-content span {
+  color: #e8c29e;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.mocha-content h1 {
+  font-size: clamp(45px, 6vw, 78px);
+  line-height: 1.2;
+  margin: 25px 0;
+}
+
+.mocha-content h1 i {
+  color: #d9a879;
+}
+
+.mocha-content p {
+  color: #eee0d1;
+  line-height: 2;
+  margin-bottom: 35px;
+  font-size: 15px;
+}
+
+.mocha-content a {
+  display: inline-block;
+  padding: 16px 30px;
+  border: 1px solid #d9a879;
+  border-radius: 40px;
+  color: white;
+  text-decoration: none;
+  transition: .4s;
+}
+
+.mocha-content a:hover {
+  background: #d9a879;
+  color: #24160f;
+  transform: translateY(-5px);
+}
+
+.mocha-bottom {
+  position: absolute;
+  bottom: 30px;
+  right: 8%;
+  color: #e8c29e;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+@keyframes mochaAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-40%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+@media(max-width:600px) {
+  .mocha-hero {
+    height: 540px;
+  }
+
+  .mocha-content {
+    left: 7%;
+    right: 7%;
+  }
+
+  .mocha-content h1 {
+    font-size: 43px;
+  }
+
+  .mocha-bottom {
+    right: 7%;
+    font-size: 8px;
+  }
+}
+</style>
+
 
 <!-- SECOND VIDEO BANNER -->
 
