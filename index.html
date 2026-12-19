@@ -1,5 +1,4 @@
 
- 
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -8,8 +7,14 @@
 <title>MOCHA | Coffee & Desserts</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
 html{scroll-behavior:smooth}
+
 body{
 font-family:Georgia,serif;
 background:#f8f2e9;
@@ -22,111 +27,6 @@ overflow-x:hidden;
 --gold:#c18a5c;
 --cream:#f8f2e9;
 --dark:#24160f;
-}
-
-/* INTRO */
-
-#intro{
-position:fixed;
-inset:0;
-z-index:9999;
-background:#24160f;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-direction:column;
-transition:1s;
-}
-
-#intro.hide{
-opacity:0;
-visibility:hidden;
-}
-
-.intro-logo{
-font-size:42px;
-letter-spacing:10px;
-color:#e8c29e;
-margin-bottom:45px;
-animation:logo 2s infinite alternate;
-}
-
-.cup{
-width:150px;
-height:120px;
-border:5px solid #e9d1b6;
-border-top:0;
-border-radius:5px 5px 40px 40px;
-position:relative;
-overflow:hidden;
-background:#f5e6d4;
-}
-
-.cup:after{
-content:"";
-position:absolute;
-right:-45px;
-top:20px;
-width:40px;
-height:55px;
-border:6px solid #e9d1b6;
-border-radius:50%;
-}
-
-.coffee{
-position:absolute;
-bottom:0;
-width:100%;
-height:0;
-background:linear-gradient(#a86a40,#422316);
-animation:fill 3s forwards;
-}
-
-.plate{
-width:220px;
-height:12px;
-background:#e9d1b6;
-border-radius:50%;
-margin-top:8px;
-}
-
-.steam{
-position:absolute;
-top:-50px;
-width:10px;
-height:50px;
-background:#ffffff55;
-filter:blur(7px);
-border-radius:50%;
-animation:steam 2s infinite;
-}
-
-.steam:nth-child(2){left:35px;animation-delay:.5s}
-.steam:nth-child(3){left:75px;animation-delay:1s}
-.steam:nth-child(4){left:110px;animation-delay:.2s}
-
-.cup-area{position:relative}
-
-.loading-text{
-color:#e8c29e;
-letter-spacing:3px;
-margin-top:30px;
-font-size:12px;
-}
-
-@keyframes fill{
-to{height:85%}
-}
-
-@keyframes steam{
-0%{transform:translateY(20px);opacity:0}
-50%{opacity:.7}
-100%{transform:translateY(-40px) scaleX(2);opacity:0}
-}
-
-@keyframes logo{
-from{opacity:.5;letter-spacing:5px}
-to{opacity:1;letter-spacing:10px}
 }
 
 /* HEADER */
@@ -158,31 +58,16 @@ gap:25px;
 }
 
 nav a{
-position:relative;
 color:#604331;
 text-decoration:none;
 font-size:15px;
 transition:.35s;
-display:inline-block;
 }
 
 nav a:hover{
 color:#c18a5c;
-transform:translateY(-4px) scale(1.1);
+transform:translateY(-4px);
 }
-
-nav a:after{
-content:"";
-position:absolute;
-bottom:-7px;
-left:0;
-width:0;
-height:2px;
-background:#c18a5c;
-transition:.35s;
-}
-
-nav a:hover:after{width:100%}
 
 .cart{
 background:#75472e;
@@ -199,7 +84,7 @@ background:#c18a5c;
 transform:scale(1.07);
 }
 
-/* VIDEO BANNER */
+/* HERO BANNER */
 
 .mocha-hero{
 height:680px;
@@ -215,7 +100,7 @@ inset:0;
 width:100%;
 height:100%;
 object-fit:cover;
-filter:brightness(.65);
+filter:brightness(.55);
 }
 
 .mocha-dark{
@@ -286,42 +171,88 @@ font-size:11px;
 }
 
 @keyframes appear{
-from{opacity:0;transform:translateY(-40%)}
-to{opacity:1;transform:translateY(-50%)}
+from{
+opacity:0;
+transform:translateY(-40%);
+}
+to{
+opacity:1;
+transform:translateY(-50%);
+}
 }
 
-/* MOBILE */
+/* GENERAL SECTIONS */
+
+section{
+padding:85px 7%;
+}
+
+.heading{
+text-align:center;
+margin-bottom:45px;
+}
+
+.heading h2{
+font-size:40px;
+margin-bottom:12px;
+}
+
+.heading p{
+color:#987e68;
+}
+
+/* MOBILE HEADER */
 
 @media(max-width:700px){
+
 header{
 padding:15px 5%;
 flex-wrap:wrap;
 gap:12px;
 }
+
 nav{
 gap:12px;
 flex-wrap:wrap;
 }
-nav a{font-size:12px}
-.logo{font-size:22px}
-.mocha-hero{height:530px}
+
+nav a{
+font-size:12px;
+}
+
+.logo{
+font-size:22px;
+}
+
+.mocha-hero{
+height:530px;
+}
+
 .mocha-content{
 left:7%;
 right:7%;
 }
-.mocha-content h1{font-size:48px}
+
+.mocha-content h1{
+font-size:48px;
+}
+
 .mocha-bottom{
 font-size:9px;
 right:12px;
 }
+
 }
 </style>
 </head>
+
 <body>
 
 <!-- HEADER -->
+
 <header>
   <div class="logo">MOCHA.</div>
+
   <nav>
     <a href="#home">Գլխավոր</a>
     <a href="#menu">Մենյու</a>
@@ -329,21 +260,27 @@ right:12px;
     <a href="#about">Մեր մասին</a>
     <a href="#contact">Կապ</a>
   </nav>
+
   <button class="cart" onclick="toggleCart()">
     🛒 <span id="count">0</span>
   </button>
 </header>
 
-<!-- MAIN VIDEO BANNER -->
+
+<!-- MAIN BANNER -->
+
 <div id="home" class="mocha-hero">
 
   <video autoplay muted loop playsinline>
-    <source src="https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/videos/814658238_d74372911240982060f57e79a2aab8a3_720w.mp4" type="video/mp4">
+    <source
+      src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4"
+      type="video/mp4">
   </video>
 
   <div class="mocha-dark"></div>
 
   <div class="mocha-content">
+
     <span>EST. WITH LOVE • MOCHA CAFE</span>
 
     <h1>
@@ -356,15 +293,20 @@ right:12px;
       Fresh Coffee • Sweet Moments • Warm Atmosphere
     </p>
 
-    <a href="#menu">ԲԱՑԱՀԱՅՏԵԼ ՄԵՆՅՈՒՆ ↗</a>
+    <a href="#menu">
+      ԲԱՑԱՀԱՅՏԵԼ ՄԵՆՅՈՒՆ ↗
+    </a>
+
   </div>
 
   <div class="mocha-bottom">
     SPECIALTY COFFEE · FRESH DESSERTS
   </div>
+
 </div>
 
-<!-- MENU -->
+<!-- MENU SECTION -->
+
 <section id="menu">
 
   <div class="heading">
@@ -372,18 +314,220 @@ right:12px;
     <p>Պատրաստված սիրով, մատուցված ժպիտով 🤎</p>
   </div>
 
-  <div class="categories">
-    <button class="active" onclick="filter('All',this)">Բոլորը</button>
-    <button onclick="filter('Coffee',this)">Սուրճ և թեյ</button>
-    <button onclick="filter('Cold',this)">Սառը ըմպելիքներ</button>
-    <button onclick="filter('Dessert',this)">Աղանդերներ</button>
-  </div>
+  <div class="menu-layout">
 
-  <div class="products" id="products"></div>
+    <!-- LEFT VIDEO -->
+
+    <div class="menu-video">
+
+      <video autoplay muted loop playsinline>
+        <source
+          src="https://videos.pexels.com/video-files/4253317/4253317-hd_1920_1080_25fps.mp4"
+          type="video/mp4">
+      </video>
+
+      <div class="menu-video-overlay">
+        <span>MOCHA SPECIAL</span>
+        <h2>Sweet Moments</h2>
+        <p>Յուրաքանչյուր աղանդեր՝ սիրով պատրաստված։</p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT MENU -->
+
+    <div class="menu-content">
+
+      <div class="categories">
+        <button class="active" onclick="filter('All',this)">Բոլորը</button>
+        <button onclick="filter('Coffee',this)">Սուրճ և թեյ</button>
+        <button onclick="filter('Cold',this)">Սառը ըմպելիքներ</button>
+        <button onclick="filter('Dessert',this)">Աղանդերներ</button>
+      </div>
+
+      <div class="products" id="products"></div>
+
+    </div>
+
+  </div>
 
 </section>
 
-<!-- VIDEO EXPERIENCE -->
+
+<style>
+
+/* MENU DESIGN */
+
+.menu-layout{
+display:grid;
+grid-template-columns:.8fr 1.5fr;
+gap:35px;
+align-items:start;
+}
+
+.menu-video{
+position:sticky;
+top:110px;
+height:600px;
+border-radius:25px;
+overflow:hidden;
+background:#24160f;
+}
+
+.menu-video video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.menu-video-overlay{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:end;
+padding:30px;
+color:white;
+background:linear-gradient(transparent,#24160fdd);
+}
+
+.menu-video-overlay span{
+color:#e8c29e;
+letter-spacing:4px;
+font-size:11px;
+}
+
+.menu-video-overlay h2{
+font-size:35px;
+margin:12px 0;
+}
+
+.categories{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:25px;
+}
+
+.categories button{
+border:1px solid #75472e;
+background:transparent;
+color:#75472e;
+padding:11px 17px;
+border-radius:30px;
+cursor:pointer;
+font-family:inherit;
+transition:.3s;
+}
+
+.categories button.active,
+.categories button:hover{
+background:#75472e;
+color:white;
+}
+
+/* PRODUCT CARDS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:20px;
+}
+
+.product{
+background:white;
+border-radius:22px;
+overflow:hidden;
+box-shadow:0 8px 25px #65432b12;
+transition:.35s;
+}
+
+.product:hover{
+transform:translateY(-7px);
+}
+
+.product img{
+width:100%;
+height:210px;
+object-fit:cover;
+border-radius:22px;
+}
+
+.info{
+padding:17px;
+}
+
+.product h3{
+font-size:17px;
+margin-bottom:10px;
+}
+
+.product p{
+color:#987e68;
+font-size:13px;
+line-height:1.6;
+min-height:42px;
+}
+
+.bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+margin-top:15px;
+}
+
+.price{
+color:#75472e;
+font-weight:bold;
+}
+
+.add{
+border:0;
+background:#75472e;
+color:white;
+padding:10px 13px;
+border-radius:25px;
+cursor:pointer;
+transition:.3s;
+}
+
+.add:hover{
+background:#c18a5c;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.menu-layout{
+grid-template-columns:1fr;
+}
+
+.menu-video{
+position:relative;
+top:0;
+height:350px;
+}
+
+}
+
+@media(max-width:480px){
+
+.products{
+grid-template-columns:1fr;
+}
+
+.menu-video{
+height:300px;
+}
+
+}
+
+</style>
+
+<!-- EXPERIENCE SECTION -->
+
 <section id="experience" class="experience">
 
   <div class="heading">
@@ -415,9 +559,12 @@ right:12px;
     </div>
 
   </div>
+
 </section>
 
-<!-- ABOUT -->
+
+<!-- ABOUT SECTION -->
+
 <section id="about" class="about">
 
   <div class="heading">
@@ -434,7 +581,9 @@ right:12px;
 
 </section>
 
+
 <!-- QR MENU -->
+
 <section class="qr-section">
 
   <div class="heading">
@@ -443,19 +592,30 @@ right:12px;
   </div>
 
   <div class="qr-card">
+
     <h3>MOCHA DIGITAL MENU</h3>
+
     <img id="menuQR" alt="MOCHA Menu QR Code">
-    <p>Բացե՛ք տեսախցիկը և սկանավորե՛ք QR կոդը։</p>
+
+    <p>
+      Բացե՛ք տեսախցիկը և սկանավորե՛ք QR կոդը։
+    </p>
+
   </div>
 
 </section>
 
+
 <!-- CONTACT -->
+
 <section id="contact" class="contact">
 
   <div class="heading">
+
     <h2>Այցելե՛ք մեզ</h2>
+
     <p>Համեղ սուրճը միշտ սպասում է ձեզ։</p>
+
     <br>
 
     <a class="btn"
@@ -469,14 +629,168 @@ right:12px;
 
 </section>
 
+
 <!-- FOOTER -->
+
 <footer>
-  <div class="logo" style="color:#e6b98f">MOCHA.</div>
+
+  <div class="logo" style="color:#e6b98f">
+    MOCHA.
+  </div>
+
   <p>Պատրաստված ☕-ով և սիրով։</p>
+
   <p>© 2026 MOCHA սրճարան</p>
+
 </footer>
 
+
+<style>
+
+/* EXPERIENCE */
+
+.experience{
+background:#eadccb;
+}
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.video-card{
+height:330px;
+position:relative;
+overflow:hidden;
+border-radius:22px;
+background:#24160f;
+}
+
+.video-card video{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.6s;
+}
+
+.video-card:hover video{
+transform:scale(1.08);
+}
+
+.video-caption{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+padding:25px;
+color:white;
+background:linear-gradient(transparent,#000b);
+font-size:19px;
+}
+
+/* ABOUT */
+
+.about{
+background:#eadccb;
+text-align:center;
+}
+
+.about p{
+max-width:700px;
+margin:auto;
+line-height:2;
+color:#725743;
+}
+
+/* QR */
+
+.qr-section{
+text-align:center;
+background:#fffaf3;
+}
+
+.qr-card{
+max-width:350px;
+margin:auto;
+padding:30px;
+background:white;
+border-radius:20px;
+box-shadow:0 10px 35px #65432b15;
+}
+
+.qr-card img{
+width:190px;
+height:190px;
+margin:20px auto;
+}
+
+.qr-card p{
+color:#987e68;
+line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+.btn{
+display:inline-block;
+background:#75472e;
+color:white;
+padding:15px 28px;
+border-radius:30px;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+background:#c18a5c;
+transform:translateY(-4px);
+}
+
+/* FOOTER */
+
+footer{
+background:#39271e;
+color:#f8f2e9;
+text-align:center;
+padding:35px;
+}
+
+footer p{
+margin-top:12px;
+color:#c9ad95;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.video-grid{
+grid-template-columns:1fr;
+}
+
+.video-card{
+height:300px;
+}
+
+section{
+padding:60px 6%;
+}
+
+.heading h2{
+font-size:32px;
+}
+
+}
+
+</style>
+
 <!-- CART PANEL -->
+
 <div id="cartPanel">
 
   <div class="cart-head">
@@ -496,88 +810,11 @@ right:12px;
 
 </div>
 
-<style>
-/* EXTRA DESIGN */
-.heading{text-align:center;margin-bottom:45px}
-.heading h2{font-size:40px;margin-bottom:12px}
-.heading p{color:#987e68}
 
-.experience{background:#eadccb}
-.video-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:22px;
-}
-.video-card{
-height:330px;
-position:relative;
-overflow:hidden;
-border-radius:18px;
-background:#24160f;
-}
-.video-card video{
-width:100%;
-height:100%;
-object-fit:cover;
-transition:.6s;
-}
-.video-card:hover video{transform:scale(1.08)}
-.video-caption{
-position:absolute;
-bottom:0;left:0;right:0;
-padding:25px;color:white;
-background:linear-gradient(transparent,#000b);
-font-size:19px;
-}
-.about{
-background:#eadccb;
-text-align:center;
-}
-.about p{
-max-width:700px;
-margin:auto;
-line-height:2;
-color:#725743;
-}
-.qr-section{
-text-align:center;
-background:#fffaf3;
-}
-.qr-card{
-max-width:350px;
-margin:auto;
-padding:30px;
-background:white;
-border-radius:20px;
-box-shadow:0 10px 35px #65432b15;
-}
-.qr-card img{
-width:190px;
-height:190px;
-margin:20px auto;
-}
-.qr-card p{color:#987e68;line-height:1.8}
-.contact{text-align:center}
-.btn{
-display:inline-block;
-background:#75472e;
-color:white;
-padding:15px 28px;
-border-radius:30px;
-text-decoration:none;
-transition:.3s;
-}
-.btn:hover{
-background:#c18a5c;
-transform:translateY(-4px);
-}
-footer{
-background:#39271e;
-color:#f8f2e9;
-text-align:center;
-padding:35px;
-}
-footer p{margin-top:12px;color:#c9ad95}
+<style>
+
+/* CART */
+
 #cartPanel{
 position:fixed;
 right:-400px;
@@ -591,18 +828,24 @@ box-shadow:-10px 0 40px #0002;
 transition:.4s;
 overflow:auto;
 }
-#cartPanel.open{right:0}
+
+#cartPanel.open{
+right:0;
+}
+
 .cart-head{
 display:flex;
 justify-content:space-between;
 margin-bottom:25px;
 }
+
 .cart-head button{
 border:0;
 background:none;
 font-size:25px;
 cursor:pointer;
 }
+
 .cart-item{
 display:flex;
 justify-content:space-between;
@@ -610,141 +853,364 @@ gap:10px;
 padding:15px 0;
 border-bottom:1px solid #eadccb;
 }
+
 .cart-item button{
 border:0;
 background:none;
 color:#a33;
 cursor:pointer;
 }
+
 .total{
 margin:25px 0;
 font-size:22px;
 font-weight:bold;
 }
+
 .cart-order{
 width:100%;
 cursor:pointer;
 border:0;
 font-family:inherit;
 }
-@media(max-width:700px){
-.video-grid{grid-template-columns:1fr}
-.video-card{height:300px}
-section{padding:60px 6%}
-.heading h2{font-size:32px}
-}
+
 </style>
 
+
 <script>
-window.addEventListener("load",()=>{
-  setTimeout(()=>{
-    document.getElementById("intro")?.classList.add("hide");
-  },3000);
-});
+
+/* PRODUCTS */
 
 const products=[
-{name:"Կրուասան շոկոլադով և ազնվամորիով",category:"Dessert",price:1500,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-03%20(2).jpg",desc:"Նուրբ կրուասան՝ շոկոլադով և թարմ ազնվամորիով։"},
-{name:"Կրուասան Նուտելլայով և բանանով",category:"Dessert",price:1600,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-03.jpg",desc:"Համեղ կրուասան՝ Նուտելլայով և բանանով։"},
-{name:"Դասական կրուասան",category:"Dessert",price:900,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-04%20(2).jpg",desc:"Թարմ, խրթխրթան և կարագային կրուասան։"},
-{name:"Կրուասան հատապտուղներով",category:"Dessert",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-04%20(2).jpg",desc:"Համեղ կրուասան՝ հատապտուղներով։"},
-{name:"Նարնջի լիմոնադ",category:"Cold",price:1200,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-05%20(2).jpg",desc:"Թարմացնող նարնջի լիմոնադ։"},
-{name:"Կիտրոնի լիմոնադ",category:"Cold",price:1000,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-05%20(3).jpg",desc:"Տնական, թարմ կիտրոնի լիմոնադ։"},
-{name:"Ազնվամորու լիմոնադ",category:"Cold",price:1300,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-06.jpg",desc:"Քաղցր և թարմացնող ազնվամորու լիմոնադ։"},
-{name:"Թեյ հատապտուղներով",category:"Coffee",price:1200,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-07%20(2).jpg",desc:"Բուրավետ տաք թեյ՝ հատապտուղներով։"},
-{name:"Թեյ կիտրոնով և անանուխով",category:"Coffee",price:1000,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-07.jpg",desc:"Թեյ՝ կիտրոնով և թարմ անանուխով։"},
-{name:"Լատտե",category:"Coffee",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08%20(2).jpg",desc:"Նուրբ էսպրեսսո՝ կաթի փրփուրով։"},
-{name:"Էսպրեսսո",category:"Coffee",price:800,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08%20(3).jpg",desc:"Թունդ և բուրավետ սուրճ։"},
-{name:"Սուրճ գլասե",category:"Cold",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08.jpg",desc:"Համեղ սուրճ՝ պաղպաղակով։"},
-{name:"Ազնվամորու կաթնային կոկտեյլ",category:"Cold",price:1500,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09%20(2).jpg",desc:"Նուրբ և սերուցքային ազնվամորու կոկտեյլ։"},
-{name:"Փոքր հատապտղային չիզքեյք",category:"Dessert",price:1500,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09%20(3).jpg",desc:"Փոքրիկ չիզքեյք՝ հատապտուղներով։"},
-{name:"Մեծ սուրճ գլասե",category:"Cold",price:1700,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09.jpg",desc:"Մեծ չափաբաժնով սերուցքային սուրճ գլասե։"},
-{name:"Նարնջային չիզքեյք",category:"Dessert",price:1800,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-10.jpg",desc:"Համեղ չիզքեյք՝ նարնջի համով։"},
-{name:"Շոկոլադե ընկույզով տորթ",category:"Dessert",price:1700,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-11.jpg",desc:"Հարուստ շոկոլադե տորթ՝ ընկույզով։"},
-{name:"Շոկոլադե հատապտղային բրաունի",category:"Dessert",price:1400,img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-12.jpg",desc:"Շոկոլադե բրաունի՝ հատապտուղներով։"}
+
+{
+name:"Կրուասան շոկոլադով և ազնվամորիով",
+category:"Dessert",
+price:1500,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-03%20(2).jpg",
+desc:"Նուրբ կրուասան՝ շոկոլադով և թարմ ազնվամորիով։"
+},
+
+{
+name:"Կրուասան Նուտելլայով և բանանով",
+category:"Dessert",
+price:1600,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-03.jpg",
+desc:"Համեղ կրուասան՝ Նուտելլայով և բանանով։"
+},
+
+{
+name:"Դասական կրուասան",
+category:"Dessert",
+price:900,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-04%20(2).jpg",
+desc:"Թարմ, խրթխրթան և կարագային կրուասան։"
+},
+
+{
+name:"Կրուասան հատապտուղներով",
+category:"Dessert",
+price:1400,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-04%20(2).jpg",
+desc:"Համեղ կրուասան՝ հատապտուղներով։"
+},
+
+{
+name:"Նարնջի լիմոնադ",
+category:"Cold",
+price:1200,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-05%20(2).jpg",
+desc:"Թարմացնող նարնջի լիմոնադ։"
+},
+
+{
+name:"Կիտրոնի լիմոնադ",
+category:"Cold",
+price:1000,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-05%20(3).jpg",
+desc:"Տնական, թարմ կիտրոնի լիմոնադ։"
+},
+
+{
+name:"Ազնվամորու լիմոնադ",
+category:"Cold",
+price:1300,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-06.jpg",
+desc:"Քաղցր և թարմացնող ազնվամորու լիմոնադ։"
+},
+
+{
+name:"Թեյ հատապտուղներով",
+category:"Coffee",
+price:1200,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-07%20(2).jpg",
+desc:"Բուրավետ տաք թեյ՝ հատապտուղներով։"
+},
+
+{
+name:"Թեյ կիտրոնով և անանուխով",
+category:"Coffee",
+price:1000,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-07.jpg",
+desc:"Թեյ՝ կիտրոնով և թարմ անանուխով։"
+},
+
+{
+name:"Լատտե",
+category:"Coffee",
+price:1400,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08%20(2).jpg",
+desc:"Նուրբ էսպրեսսո՝ կաթի փրփուրով։"
+},
+
+{
+name:"Էսպրեսսո",
+category:"Coffee",
+price:800,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08%20(3).jpg",
+desc:"Թունդ և բուրավետ սուրճ։"
+},
+
+{
+name:"Սուրճ գլասե",
+category:"Cold",
+price:1400,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-08.jpg",
+desc:"Համեղ սուրճ՝ պաղպաղակով։"
+},
+
+{
+name:"Ազնվամորու կաթնային կոկտեյլ",
+category:"Cold",
+price:1500,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09%20(2).jpg",
+desc:"Նուրբ և սերուցքային ազնվամորու կոկտեյլ։"
+},
+
+{
+name:"Փոքր հատապտղային չիզքեյք",
+category:"Dessert",
+price:1500,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09%20(3).jpg",
+desc:"Փոքրիկ չիզքեյք՝ հատապտուղներով։"
+},
+
+{
+name:"Մեծ սուրճ գլասե",
+category:"Cold",
+price:1700,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-09.jpg",
+desc:"Մեծ չափաբաժնով սերուցքային սուրճ գլասե։"
+},
+
+{
+name:"Նարնջային չիզքեյք",
+category:"Dessert",
+price:1800,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-10.jpg",
+desc:"Համեղ չիզքեյք՝ նարնջի համով։"
+},
+
+{
+name:"Շոկոլադե ընկույզով տորթ",
+category:"Dessert",
+price:1700,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-11.jpg",
+desc:"Հարուստ շոկոլադե տորթ՝ ընկույզով։"
+},
+
+{
+name:"Շոկոլադե հատապտղային բրաունի",
+category:"Dessert",
+price:1400,
+img:"https://raw.githubusercontent.com/anna-stepanyan-web/cafe-menu-website/main/images/photo_2026-12-18_23-18-12.jpg",
+desc:"Շոկոլադե բրաունի՝ հատապտուղներով։"
+}
+
 ];
+
+
+/* CART */
 
 let cart=[];
 
+
+/* RENDER PRODUCTS */
+
 function render(items=products){
-  document.getElementById("products").innerHTML=items.map((p,i)=>`
-    <div class="product">
-      <img src="${p.img}" alt="${p.name}" loading="lazy">
-      <div class="info">
-        <h3>${p.name}</h3>
-        <p>${p.desc}</p>
-        <div class="bottom">
-          <span class="price">${p.price.toLocaleString("hy-AM")} ֏</span>
-          <button class="add" onclick="addToCart(${products.indexOf(p)})">+ Ավելացնել</button>
-        </div>
-      </div>
-    </div>
-  `).join("");
+
+document.getElementById("products").innerHTML=
+items.map(p=>`
+
+<div class="product">
+
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+
+<div class="info">
+
+<h3>${p.name}</h3>
+
+<p>${p.desc}</p>
+
+<div class="bottom">
+
+<span class="price">
+${p.price.toLocaleString("hy-AM")} ֏
+</span>
+
+<button class="add"
+onclick="addToCart(${products.indexOf(p)})">
++ Ավելացնել
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`).join("");
+
 }
+
+
+/* FILTER */
 
 function filter(cat,btn){
-  document.querySelectorAll(".categories button")
-    .forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  render(cat==="All"?products:products.filter(p=>p.category===cat));
+
+document.querySelectorAll(".categories button")
+.forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+render(
+cat==="All"
+? products
+: products.filter(p=>p.category===cat)
+);
+
 }
+
+
+/* ADD TO CART */
 
 function addToCart(index){
-  const product=products[index];
-  if(!product)return;
-  cart.push(product);
-  updateCart();
+
+const product=products[index];
+
+if(!product)return;
+
+cart.push(product);
+
+updateCart();
+
 }
+
+
+/* UPDATE CART */
 
 function updateCart(){
-  document.getElementById("count").textContent=cart.length;
 
-  document.getElementById("cartItems").innerHTML=cart.map((p,i)=>`
-    <div class="cart-item">
-      <span>${p.name}<br>${p.price.toLocaleString("hy-AM")} ֏</span>
-      <button onclick="removeItem(${i})">✕</button>
-    </div>
-  `).join("");
+document.getElementById("count").textContent=cart.length;
 
-  document.getElementById("total").textContent=
-    cart.reduce((s,p)=>s+p.price,0).toLocaleString("hy-AM");
+document.getElementById("cartItems").innerHTML=
+cart.map((p,i)=>`
+
+<div class="cart-item">
+
+<span>
+${p.name}<br>
+${p.price.toLocaleString("hy-AM")} ֏
+</span>
+
+<button onclick="removeItem(${i})">
+✕
+</button>
+
+</div>
+
+`).join("");
+
+document.getElementById("total").textContent=
+cart.reduce((s,p)=>s+p.price,0)
+.toLocaleString("hy-AM");
+
 }
+
+
+/* REMOVE ITEM */
 
 function removeItem(i){
-  cart.splice(i,1);
-  updateCart();
+
+cart.splice(i,1);
+
+updateCart();
+
 }
+
+
+/* OPEN CART */
 
 function toggleCart(){
-  document.getElementById("cartPanel").classList.toggle("open");
+
+document.getElementById("cartPanel")
+.classList.toggle("open");
+
 }
+
+
+/* ORDER */
 
 function order(){
-  if(!cart.length){
-    alert("Ձեր զամբյուղը դատարկ է։");
-    return;
-  }
 
-  const message=cart.map(p=>p.name).join(", ");
-  const total=cart.reduce((s,p)=>s+p.price,0).toLocaleString("hy-AM");
+if(!cart.length){
 
-  alert("Շնորհակալություն MOCHA-ն ընտրելու համար։ Ձեր պատվերը՝ "+message+". Ընդամենը՝ "+total+" ֏");
+alert("Ձեր զամբյուղը դատարկ է։");
 
-  cart=[];
-  updateCart();
-  toggleCart();
+return;
+
 }
 
+const message=cart.map(p=>p.name).join(", ");
+
+const total=cart.reduce((s,p)=>s+p.price,0)
+.toLocaleString("hy-AM");
+
+alert(
+"Շնորհակալություն MOCHA-ն ընտրելու համար։ Ձեր պատվերը՝ "+
+message+". Ընդամենը՝ "+total+" ֏"
+);
+
+cart=[];
+
+updateCart();
+
+toggleCart();
+
+}
+
+
 /* QR CODE */
-const menuURL=window.location.origin+
-  window.location.pathname+"#menu";
+
+const menuURL=
+window.location.origin+
+window.location.pathname+
+"#menu";
 
 document.getElementById("menuQR").src=
-  "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+
-  encodeURIComponent(menuURL);
+"https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+
+encodeURIComponent(menuURL);
+
+
+/* START */
 
 render();
+
 updateCart();
+
 </script>
+
 
 </body>
 </html>
+
